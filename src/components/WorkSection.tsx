@@ -87,7 +87,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectWorkflow }) =>
 
   return (
     <section id="s-work" ref={sectionRef}>
-      <div className="head reveal-up">
+      <div className="head reveal-mask">
         <h2 className="f-8">Selected Work</h2>
       </div>
 
@@ -161,7 +161,7 @@ const WorkflowBlock: React.FC<WorkflowBlockProps> = ({ item, onSelect }) => {
       onMouseLeave={handleMouseLeave}
     >
       <a>
-        <div className="thumbnail">
+        <div className="thumbnail" data-parallax>
           <video
             ref={videoRef}
             src={`${item.videoUrl}#t=0.001`}

@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
+import { Cursor } from './components/Cursor';
+import { initMotion, lockScroll, scrollToTarget } from './lib/motion';
 import { Hero } from './components/Hero';
 import { WorkSection, WorkflowItem } from './components/WorkSection';
 import { ContactSection } from './components/ContactSection';
@@ -9,12 +11,13 @@ import { PlayerModal } from './components/PlayerModal';
 export default function App() {
   const [selectedWorkflow, setSelectedWorkflow] = useState<WorkflowItem | null>(null);
 
-  const handleScrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  useEffect(() => initMotion(), []);
+
+  useEffect(() => {
+    lockScroll(!!selectedWorkflow);
+  }, [selectedWorkflow]);
+
+  const handleScrollTo = (id: string) => scrollToTarget(id);
 
   const handleApplyPilotFromModal = () => {
     setSelectedWorkflow(null);
@@ -25,6 +28,12 @@ export default function App() {
 
   return (
     <div className="a-main" id="a-main">
+      {/* Intro curtain: lifts once the page is ready */}
+      <div className="page-curtain" aria-hidden="true">
+        <span>teoor</span>
+      </div>
+      <Cursor />
+
       {/* Floating Navigation: Work & Apply Now */}
       <Navbar onScrollTo={handleScrollTo} />
 

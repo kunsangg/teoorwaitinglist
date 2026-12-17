@@ -87,12 +87,12 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section id="s-contact" ref={sectionRef}>
-      <div className="head reveal-up">
+      <div className="head reveal-mask">
         <h2 className="f-8">Contact & Pilot</h2>
       </div>
 
       {/* Adjusted Responsive "GET IN TOUCH" Heading */}
-      <div className="heading reveal-up">
+      <div className="heading reveal-mask">
         <h2 className="contact-display-title">
           Get in touch
         </h2>
