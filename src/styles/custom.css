@@ -1,1 +1,260 @@
-/* Custom project overrides if needed */
+/* ==========================================================================
+   Premium motion layer
+   Same palette, type and layout as main.css; only movement and feel.
+   ========================================================================== */
+:root {
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* --- Lenis smooth scroll ------------------------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* --- Intro curtain ------------------------------------------------------- */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink-color);
+  color: var(--bg-color);
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition: transform 1.1s var(--ease-inout) 0.55s;
+}
+.page-curtain span {
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: clamp(28px, 3.2vw, 48px);
+  letter-spacing: -0.07em;
+  opacity: 0;
+  transform: translate3d(0, 40%, 0);
+  animation: curtainWord 0.9s var(--ease-expo) 0.1s forwards;
+}
+html.is-loaded .page-curtain {
+  transform: translate3d(0, -100%, 0);
+}
+@keyframes curtainWord {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Hero intro starts as the curtain lifts */
+.intro-hero-heading {
+  animation-duration: 1.4s;
+  animation-timing-function: var(--ease-expo);
+  animation-delay: 0.95s;
+  animation-fill-mode: both;
+}
+.intro-hero-left {
+  animation-duration: 1.4s;
+  animation-timing-function: var(--ease-expo);
+  animation-delay: 1.1s;
+}
+.intro-hero-right {
+  animation-duration: 1.4s;
+  animation-timing-function: var(--ease-expo);
+  animation-delay: 1.25s;
+}
+
+/* Wordmark wipes up from a mask */
+#h-hero .heading svg {
+  animation: wordWipe 1.6s var(--ease-expo) 0.95s both;
+}
+@keyframes wordWipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* --- Hero scroll parallax (driven by --hero-p from 0 to 1) ----------------- */
+#h-hero .heading svg {
+  transform: translate3d(0, calc(var(--hero-p, 0) * -12vh), 0)
+    scale(calc(1 - var(--hero-p, 0) * 0.06));
+  transform-origin: 100% 100%;
+  will-change: transform;
+}
+#h-hero .bottom-l > *,
+#h-hero .bottom-r > * {
+  transform: translate3d(0, calc(var(--hero-p, 0) * 7vh), 0);
+  opacity: calc(1 - var(--hero-p, 0) * 1.4);
+  will-change: transform, opacity;
+}
+
+/* --- Navbar: hide on scroll down, return on scroll up -------------------- */
+#a-menu {
+  transition: padding 0.5s var(--ease-expo), background-color 0.4s ease,
+    border-color 0.4s ease, backdrop-filter 0.4s ease, transform 0.7s var(--ease-expo);
+}
+#a-menu.is-hidden {
+  transform: translate3d(0, -110%, 0);
+}
+
+/* --- Reveals ------------------------------------------------------------- */
+.reveal-up {
+  transform: translate3d(0, 56px, 0);
+  transition: opacity 1.2s var(--ease-expo), transform 1.4s var(--ease-expo);
+}
+.reveal-up.is-revealed {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Text rises out of a mask */
+.reveal-mask {
+  overflow: hidden;
+  padding-bottom: 0.14em;
+}
+.reveal-mask > * {
+  transform: translate3d(0, 115%, 0);
+  transition: transform 1.3s var(--ease-expo);
+}
+.reveal-mask.is-revealed > * {
+  transform: translate3d(0, 0, 0);
+}
+#s-contact .heading.reveal-mask {
+  padding-bottom: calc(1.2vw + 10px);
+  margin-bottom: calc(5vw - 1.2vw - 10px);
+}
+.reveal-mask .contact-display-title::before {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.4s var(--ease-expo) 0.5s;
+}
+.reveal-mask.is-revealed .contact-display-title::before {
+  transform: scaleX(1);
+}
+
+/* Work tiles open from a clipped frame, second tile slightly later */
+#s-work .row .block {
+  clip-path: inset(12% 7% 0 7%);
+  transition: clip-path 1.6s var(--ease-expo);
+}
+#s-work .row .block:nth-child(2) {
+  transition-delay: 0.14s;
+}
+#s-work .row.is-revealed .block {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Video drifts inside its frame while scrolling (--par from -1 to 1) */
+#s-work .block .thumbnail video {
+  transform: translate3d(0, calc(var(--par, 0) * 6%), 0) scale(1.14);
+  will-change: transform;
+}
+.block .thumbnail {
+  transition: transform 1.1s var(--ease-expo);
+}
+.block:hover .thumbnail {
+  transform: scale(1.025);
+}
+.block .title {
+  transition: transform 0.9s var(--ease-expo);
+}
+.block:hover .title {
+  transform: translate3d(0, -6px, 0);
+}
+
+/* --- Follower cursor ----------------------------------------------------- */
+.c-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10001;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.c-cursor.is-visible {
+  opacity: 1;
+}
+.c-cursor__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-color);
+  border: 1px solid transparent;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s var(--ease-expo), height 0.6s var(--ease-expo),
+    background-color 0.4s ease, border-color 0.4s ease;
+}
+.c-cursor.is-link .c-cursor__dot {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border-color: var(--ink-color);
+}
+.c-cursor.is-view .c-cursor__dot {
+  width: 92px;
+  height: 92px;
+  background: var(--bg-color);
+}
+.c-cursor__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-color);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.6s var(--ease-expo);
+}
+.c-cursor.is-view .c-cursor__label {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* --- Reduced motion: keep everything static and readable ----------------- */
+@media (prefers-reduced-motion: reduce) {
+  .page-curtain {
+    display: none;
+  }
+  .intro-hero-heading,
+  .intro-hero-left,
+  .intro-hero-right,
+  #h-hero .heading svg {
+    animation: none !important;
+  }
+  #h-hero .heading svg,
+  #h-hero .bottom-l > *,
+  #h-hero .bottom-r > *,
+  #s-work .block .thumbnail video {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .reveal-up,
+  .reveal-mask > *,
+  #s-work .row .block {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

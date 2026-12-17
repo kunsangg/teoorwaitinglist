@@ -21,7 +21,7 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({ workflow, onClose, onA
   }, []);
 
   return (
-    <div className="player-modal-backdrop" role="dialog" aria-modal="true">
+    <div className="player-modal-backdrop" role="dialog" aria-modal="true" data-lenis-prevent>
       {/* Header with Go Back */}
       <div className="player-modal-header">
         <button onClick={onClose} className="player-modal-back-btn" aria-label="Go back to work">

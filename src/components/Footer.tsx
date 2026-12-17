@@ -1,9 +1,8 @@
 import React from 'react';
+import { scrollToTarget } from '../lib/motion';
 
 export const Footer: React.FC = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const scrollToTop = () => scrollToTarget(0);
 
   return (
     <footer id="a-footer">
