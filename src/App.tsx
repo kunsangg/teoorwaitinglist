@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Cursor } from './components/Cursor';
+import { Credentials } from './components/Credentials';
 import { initMotion, lockScroll, scrollToTarget } from './lib/motion';
 import { Hero } from './components/Hero';
 import { WorkSection, WorkflowItem } from './components/WorkSection';
@@ -40,6 +41,7 @@ export default function App() {
       {/* Main Page Content */}
       <main id="a-scroll">
         <Hero />
+        <Credentials />
         <WorkSection onSelectWorkflow={(item) => setSelectedWorkflow(item)} />
         <ContactSection />
         <Footer />
