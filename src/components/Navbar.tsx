@@ -33,7 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onScrollTo }) => {
       <ul>
         <div className="nav-left">
           <li>
-            <a onClick={() => onScrollTo('s-work')}>Work</a>
+            <a onClick={() => onScrollTo('s-work')}>Features</a>
           </li>
         </div>
 

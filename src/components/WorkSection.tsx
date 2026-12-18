@@ -88,7 +88,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectWorkflow }) =>
   return (
     <section id="s-work" ref={sectionRef}>
       <div className="head reveal-mask">
-        <h2 className="f-8">Selected Work</h2>
+        <h2 className="f-8">Features</h2>
       </div>
 
       <div className="projects">
@@ -184,7 +184,7 @@ const WorkflowBlock: React.FC<WorkflowBlockProps> = ({ item, onSelect }) => {
             {item.title}
           </h3>
           <p className="desc">{item.context}</p>
-          <span className="mobile-tap-hint">Explore Case Study →</span>
+          <span className="mobile-tap-hint">Learn more →</span>
         </div>
       </a>
     </div>
