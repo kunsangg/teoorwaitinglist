@@ -4,6 +4,7 @@ import App from './App';
 import './styles/main.css';
 import './styles/custom.css';
 import './styles/pilot.css';
+import './styles/credentials.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
